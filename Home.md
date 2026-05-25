@@ -2,7 +2,36 @@
 
 'YInit' is designed to boot on bare-metal and in containerized environment. As in containerized environment host OS already provides multiple sub-systems, 'YInit' is only required to bring up container-specific services.
 
-## 'yInit' services and targets
+## 'yInit' services, functions, targets and instances
+
+Services provides functions. Targets represent specific boot state. Instances represent service performance.
+
+init:
+- devfs [oneshot or daemon]: devfs, sysfs, procfs
+- hwclock [oneshot]: set hardware clock
+- console [daemon]: set console
+
+launch
+- localmount [oneshot, periodic]: mount, check and maintain OS filesystems
+- hostname [oneshot]
+
+network
+- firewall [oneshot]: set drop rules
+- network manager [daemon]
+
+netowork.online
+- ntp [daemon]
+
+system
+- sshd [daemon]
+
+user
+- getty [daemon]
+
+
+oneshot
+deamon
+periodic
 
 Each service run by `YInit` belongs to a specific target, the following targets are defined: 
 
@@ -21,12 +50,23 @@ Target 'user' is the state of the OS that provides all user desired services.
 Targets from 1 to 4 are bare-metal specific, in containerized environment these are to be provided by host OS.
 Targets 5 and 6 are common for bare-metal and containerized environments – these are responsible for launching services specified for a given computer/VM.
 
-### Service dependencies
+### Service dependencies definitions
 
-To ensure proper booting specific service starting and stopping order must be ensured.
+To ensure proper system boot and shutdown services must start and stop in a proper order. 
 
-This can be defined by the following relations:
+This can be defined by defining the following relations per service: 
 
+# Ordering control
+after = serviceX,targetX
+
+# Ordering control
+before = serviceX, targetZ
+
+# weak dependency
+wants = service
+
+# strong dependency
+requires = service
 
 
 ### Init #1
