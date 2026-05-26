@@ -7,31 +7,35 @@
 Services provides functions. Targets represent specific boot state. Instances represent service performance.
 
 init:
-- devfs [oneshot or daemon]: devfs, sysfs, procfs
-- hwclock [oneshot]: set hardware clock
+- devfs [oneshot or daemon]: mount - devfs, sysfs and procfs
+- hwclock [oneshot]: set a hardware clock
 - console [daemon]: set console
 
 launch
-- localmount [oneshot, periodic]: mount, check and maintain OS filesystems
-- hostname [oneshot]
+- localmount [oneshot]: check and remount rootfs to 'rw', check and mount remaining filesystems. 
+- storagemaintenace [periodic]: check and maintain filesystems – fstrim, BtrFS scrub
+- hostname [oneshot]: set the hostname
 
 network
-- firewall [oneshot]: set drop rules
-- network manager [daemon]
+- firewall [oneshot]: set rules
+- network manager [daemon]: start network manager
+- netmount [oneshot]: mount network filesystems
 
 netowork.online
 - ntp [daemon]
 
 system
 - sshd [daemon]
+- nfs server
 
 user
 - getty [daemon]
 
+# Launch modes
+oneshot – run coresponding process once at launch and optionally once at shutdown.
+periodic – run coresponding process according to scheduler
+deamon – run process as daemon
 
-oneshot
-deamon
-periodic
 
 Each service run by `YInit` belongs to a specific target, the following targets are defined: 
 
